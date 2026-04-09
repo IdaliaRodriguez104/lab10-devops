@@ -1,7 +1,7 @@
 version: "3.9"
-
+ 
 services:
-
+ 
   app:
     build: .
     container_name: node_app
@@ -11,17 +11,17 @@ services:
       - APP_VERSION=${APP_VERSION}
     networks:
       - monitoring
-
+ 
   prometheus:
     image: prom/prometheus
     container_name: prometheus
     volumes:
-      - ./prometheus_config:/etc/prometheus:ro  # Monta todo el directorio
+      - ./prometheus_config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
       - "9090:9090"
     networks:
       - monitoring
-
+ 
   grafana:
     image: grafana/grafana
     container_name: grafana
@@ -29,6 +29,6 @@ services:
       - "3001:3000"
     networks:
       - monitoring
-
+ 
 networks:
   monitoring:
